@@ -1,0 +1,263 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:av="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="av" x:Class="WpfRobotikaOtomasi.MainWindow"
+        Title="KELOMPOK 5 RNO" Height="454" Width="1138">
+    <Window.Resources>
+        <!-- reusable brushes -->
+        <SolidColorBrush x:Key="DarkOverlay" Color="#66000000"/>
+        <!-- semi-transparent black -->
+        <SolidColorBrush x:Key="LightBorder" Color="#99FFFFFF"/>
+        <!-- subtle light border -->
+
+        <!-- Override system highlight/window brushes so dropdown uses dark overlay -->
+        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#66000000"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="White"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#66000000"/>
+
+        <!-- make plain text white -->
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- all TextBox: white text, semi-transparent black background, visible caret -->
+        <Style TargetType="TextBox">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource DarkOverlay}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LightBorder}"/>
+            <Setter Property="CaretBrush" Value="White"/>
+        </Style>
+
+        <!-- Buttons: white text, semi-transparent black background -->
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource DarkOverlay}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LightBorder}"/>
+        </Style>
+
+        <!-- ComboBox: dark background for collapsed box + set ItemContainerStyle so dropdown items match -->
+        <Style TargetType="ComboBox">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource DarkOverlay}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LightBorder}"/>
+            <Setter Property="Padding" Value="2"/>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Padding" Value="4,2"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="{StaticResource DarkOverlay}"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#44000000"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- GroupBox header -->
+        <Style TargetType="GroupBox">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="8,8,0,8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="366"/>
+            <ColumnDefinition Width="362"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" MinHeight="347"/>
+            <RowDefinition Height="Auto" MinHeight="0"/>
+            <RowDefinition Height="Auto" MinHeight="125.8"/>
+            <!-- row for wide Inverse Kinematics -->
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <!-- Left column: Servo 0 and Servo 1 -->
+
+        <!-- Left column: Servo 0 and Servo 1 -->
+        <Image HorizontalAlignment="Left" Height="438" Grid.Row="1" VerticalAlignment="Top" Width="1122" Source="/desktop-wallpaper-skull-on-blue-fire-skull-on-blue-fire-neon-red-skull.jpg" Grid.ColumnSpan="3" Grid.RowSpan="3" Stretch="Fill"/>
+        <Image Grid.Column="2" HorizontalAlignment="Left" Height="428" Margin="238,10,0,0" Grid.Row="1" VerticalAlignment="Top" Width="890" Source="/irsyad png.png" Grid.RowSpan="3"/>
+        <!-- Left column: Servo 0 and Servo 1 -->
+        <StackPanel Grid.Column="0" Grid.Row="1" Margin="4,0,4,0" VerticalAlignment="Center" Height="250">
+            <!-- Servo 0 -->
+            <GroupBox Header="Servo 0" Padding="6" Margin="0,0,0,8">
+                <StackPanel>
+                    <Slider x:Name="sliderPW0" Height="20" Minimum="0" Maximum="180"/>
+                    <WrapPanel Margin="0,6,0,0" VerticalAlignment="Center">
+                        <TextBlock Width="50" Text="Sudut" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtSudut0" Width="60" Text="90.00" TextAlignment="Center"/>
+                        <TextBlock Width="40" Text="Min" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtMin0" Width="60" Text="2280" TextAlignment="Center"/>
+                        <TextBlock Width="40" Text="Max" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtMax0" Width="60" Text="570" TextAlignment="Center"/>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,6,0,0">
+                        <TextBlock Width="80" Text="Interpolasi" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtInterpolasi0" Width="120" Text="1470.00" TextAlignment="Center"/>
+                    </WrapPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Servo 1 -->
+            <GroupBox Header="Servo 1" Padding="6">
+                <StackPanel>
+                    <Slider x:Name="sliderPW1" Height="20" Minimum="-90" Maximum="90"/>
+                    <WrapPanel Margin="0,6,0,0" VerticalAlignment="Center">
+                        <TextBlock Width="50" Text="Sudut" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtSudut1" Width="60" Text="0.00" TextAlignment="Center"/>
+                        <TextBlock Width="40" Text="Min" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtMin1" Width="60" Text="2410" TextAlignment="Center"/>
+                        <TextBlock Width="40" Text="Max" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtMax1" Width="60" Text="510" TextAlignment="Center"/>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,6,0,0">
+                        <TextBlock Width="80" Text="Interpolasi" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtInterpolasi1" Width="120" Text="2450.00" TextAlignment="Center"/>
+                    </WrapPanel>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+
+        <!-- Middle column: Servo 2 and Servo 3 -->
+        <StackPanel Grid.Column="1" Grid.Row="1" Margin="4,0,4,0" VerticalAlignment="Center" Height="250">
+            <!-- Servo 2 -->
+            <GroupBox Header="Servo 2" Padding="6" Margin="0,0,0,8">
+                <StackPanel>
+                    <Slider x:Name="sliderPW2" Height="20" Minimum="-90" Maximum="90"/>
+                    <WrapPanel Margin="0,6,0,0" VerticalAlignment="Center">
+                        <TextBlock Width="50" Text="Sudut" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtSudut2" Width="60" Text="0.00" TextAlignment="Center"/>
+                        <TextBlock Width="40" Text="Min" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtMin2" Width="60" Text="2450" TextAlignment="Center"/>
+                        <TextBlock Width="40" Text="Max" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtMax2" Width="60" Text="610" TextAlignment="Center"/>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,6,0,0">
+                        <TextBlock Width="80" Text="Interpolasi" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtInterpolasi2" Width="120" Text="1530.00" TextAlignment="Center"/>
+                    </WrapPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Servo 3 -->
+            <GroupBox Header="Servo 3" Padding="6">
+                <StackPanel>
+                    <Slider x:Name="sliderPW3" Height="20" Minimum="-90" Maximum="90"/>
+                    <WrapPanel Margin="0,6,0,0" VerticalAlignment="Center">
+                        <TextBlock Width="50" Text="Sudut" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtSudut3" Width="60" Text="0.00" TextAlignment="Center"/>
+                        <TextBlock Width="40" Text="Min" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtMin3" Width="60" Text="2360" TextAlignment="Center"/>
+                        <TextBlock Width="40" Text="Max" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtMax3" Width="60" Text="560" TextAlignment="Center"/>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,6,0,0">
+                        <TextBlock Width="80" Text="Interpolasi" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtInterpolasi3" Width="120" Text="1450.00" TextAlignment="Center"/>
+                    </WrapPanel>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+
+        <!-- Wide Inverse Kinematics placed below middle area, spans Left+Middle columns -->
+        <GroupBox Header="Inverse Kinematics" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" Padding="6" Margin="4,265,4,63" Grid.RowSpan="3">
+            <StackPanel>
+                <TextBlock Text="Solusi 1" FontWeight="Bold"/>
+                <WrapPanel Margin="0,4,0,6">
+                    <TextBlock Text="Teta1" Width="50" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txt_theta1_sol1" Width="80" Text="0"/>
+                    <TextBlock Text="Teta2" Width="50" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txt_theta2_sol1" Width="80" Text="0"/>
+                    <TextBlock Text="Teta3" Width="50" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txt_theta3_sol1" Width="80" Text="0"/>
+                    <TextBlock Text="∅" Width="30" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txt_sum_sol1" Width="80" Text="0" IsReadOnly="True"/>
+                    <Button Content="Calculate" Click="BtnCalcSol1_Click" Margin="8,0,0,0"/>
+                    <Button Content="Run" Click="BtnRunSol1_Click" Margin="6,0,0,0"/>
+                </WrapPanel>
+
+                <TextBlock Text="Solusi 2" FontWeight="Bold"/>
+                <WrapPanel Margin="0,4,0,0">
+                    <TextBlock Text="Teta1" Width="50" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txt_theta1_sol2" Width="80" Text="0"/>
+                    <TextBlock Text="Teta2" Width="50" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txt_theta2_sol2" Width="80" Text="0"/>
+                    <TextBlock Text="Teta3" Width="50" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txt_theta3_sol2" Width="80" Text="0"/>
+                    <TextBlock Text="∅" Width="30" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txt_sum_sol2" Width="80" Text="0" IsReadOnly="True"/>
+                    <Button Content="Calculate" Click="BtnCalcSol2_Click" Margin="8,0,0,0"/>
+                    <Button Content="Run" Click="BtnRunSol2_Click" Margin="6,0,0,0"/>
+                </WrapPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Right column: Connection, Robot parameters (including a3), FK results, Grip.
+             Reduced RowSpan so wide IK (above) doesn't get overlapped. -->
+        <StackPanel Grid.Column="2" Grid.Row="1" Margin="8,0,8,0" VerticalAlignment="Center" Height="324">
+            <!-- Connection / Origin -->
+            <TextBlock Text="COM PORT" Margin="0,0,0,4"/>
+            <WrapPanel>
+                <Button x:Name="btnConnect" Click="BtnConnect_Click" Content="Open Port" Width="120" Height="28"/>
+                <ComboBox x:Name="cmbPorts" Width="110" Height="24" Margin="8,0,0,0"/>
+                <Button x:Name="btn_originPose" Click="btn_originPose_Click" Content="Origin Position" Width="120" Height="28" Margin="8,0,0,0"/>
+            </WrapPanel>
+
+            <!-- Grip buttons -->
+            <WrapPanel Margin="0,8,0,6">
+                <Button x:Name="btnBukaCapit" Click="BtnBuka_Capit" Content="Buka Capit" Width="120" Height="28"/>
+                <Button x:Name="btnTutupCapit" Click="BtnTutup_Capit" Content="Tutup Capit" Width="120" Height="28" Margin="8,0,0,0"/>
+            </WrapPanel>
+
+            <!-- Robot parameters -->
+            <GroupBox Header="Robot Parameter" Padding="6" Margin="0,6,0,6">
+                <WrapPanel>
+                    <TextBlock Text="a1" VerticalAlignment="Center" Width="30"/>
+                    <TextBox x:Name="txt_a1" Width="80" Text="120" LostFocus="txt_a1_LostFocus"/>
+                    <TextBlock Text="a2" VerticalAlignment="Center" Width="30" Margin="8,0,0,0"/>
+                    <TextBox x:Name="txt_a2" Width="80" Text="128" LostFocus="txt_a2_LostFocus"/>
+                    <TextBlock Text="a3" VerticalAlignment="Center" Width="30" Margin="8,0,0,0"/>
+                    <TextBox x:Name="txt_a3" Width="80" Text="85" LostFocus="txt_a3_LostFocus"/>
+                </WrapPanel>
+            </GroupBox>
+
+            <!-- Forward kinematics result: Px, Py and Qx/Qy -->
+            <GroupBox Header="Forward Kinematics Result" Padding="6" Margin="0,6,0,6" Height="192">
+                <StackPanel>
+                    <WrapPanel Margin="0,2,0,2">
+                        <TextBlock Text="Px" Width="30" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txt_px" Width="120" Text="0" LostFocus="txt_px_LostFocus"/>
+                        <TextBlock Text="Py" Width="30" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txt_py" Width="120" Text="0" LostFocus="txt_py_LostFocus" Margin="4,0,0,0"/>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,2,0,0">
+                        <TextBlock Text="Qx" Width="30" VerticalAlignment="Center"/>
+                        <!-- make Qx/Qy editable so user can input values -->
+                        <TextBox x:Name="TxtQx" Width="120" Text="0" />
+                        <TextBlock Text="Qy" Width="30" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                        <TextBox x:Name="TxtQy" Width="120" Text="0" Margin="4,0,0,0"/>
+                    </WrapPanel>
+                    <!-- New buttons to calculate/run directly from Qx,Qy -->
+                    <WrapPanel Margin="0,6,0,0">
+                        <Button Content="Calc from Q" Click="BtnCalcFromQ_Click" Width="120" Height="26"/>
+                        <Button Content="Run from Q" Click="BtnRunFromQ_Click" Width="120" Height="26" Margin="8,0,0,0"/>
+                        <TextBlock Margin="12,4,0,0" VerticalAlignment="Center" Text="(uses current φ = θ1+θ2+θ3 from sliders)"/>
+                    </WrapPanel>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </Grid>
+</Window>

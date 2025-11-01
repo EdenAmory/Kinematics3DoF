@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="bos.mpg" />
+    <None Remove="desktop-wallpaper-skull-on-blue-fire-skull-on-blue-fire-neon-red-skull.jpg" />
+    <None Remove="fish sleeping and snoring - MemesBucket %281080p, h264%29.mp4" />
+    <None Remove="irsyad png.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Ports" Version="9.0.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="bos.mpg" />
+    <Resource Include="desktop-wallpaper-skull-on-blue-fire-skull-on-blue-fire-neon-red-skull.jpg" />
+    <Resource Include="fish sleeping and snoring - MemesBucket (1080p, h264).mp4" />
+    <Resource Include="irsyad png.png" />
+  </ItemGroup>
+
+</Project>
